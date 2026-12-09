@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Is the ground state the most ethical state? · Proposal 4</title>
+<style>
+:root{color-scheme:light dark;--fg:light-dark(#122d37,#ebf4f6);--mut:light-dark(#45616f,#abc3ce);--page:light-dark(#f4f7f6,#0b1c27);--panel:light-dark(#fff,#152b37);--line:light-dark(#cedcdf,#415c6b);--good:light-dark(#006d60,#7be0c5);--warn:light-dark(#9c4419,#ffc195);--soft:light-dark(#def3ed,#20423e)}
+*{box-sizing:border-box}body{background:var(--page);color:var(--fg);margin:0;font:16px/1.48 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:34px 20px}
+h1{font:500 clamp(34px,5vw,48px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:10px 0}h2{font-size:1.13rem;margin:0 0 8px}p{margin:8px 0 12px}
+.eyebrow{color:var(--good);font-size:.78rem;letter-spacing:.13em;font-weight:700;text-transform:uppercase}.note,footer{color:var(--mut);font-size:.88rem}
+section{background:var(--panel);padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:14px;margin:20px 0}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:16px 0}
+select{font:inherit;max-width:100%;background:var(--panel);color:var(--fg);padding:.48em;border:1px solid var(--line);border-radius:7px}
+input{display:block;accent-color:var(--good);margin:7px 0;width:100%;height:25px;cursor:pointer}
+label{font-weight:550}output{float:right;font-variant-numeric:tabular-nums}.top{display:flex;flex-wrap:wrap;align-items:center;gap:9px;justify-content:space-between}
+.summary{background:var(--soft);border-radius:9px;padding:12px 14px;margin-bottom:12px}#winner{color:var(--good);font-weight:700}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.93rem}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:.83rem;color:var(--mut);font-weight:600}td:first-child,th:first-child{text-align:left}
+.chosen{background:var(--soft);font-weight:650}.data{min-width:103px} .track{height:5px;display:block;margin-top:4px;border-radius:5px;background:var(--line)}.bar{height:100%;border-radius:5px;display:block;background:var(--good)}.peak{background:var(--warn)}
+summary{cursor:pointer;font-weight:600}details{margin:16px 0}a{color:var(--good)}.formula{font-family:Georgia,serif;font-size:1.12rem}
+@media(max-width:540px){main{padding:20px 12px}.inputs{gap:6px}td,th{padding:7px 6px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Douglas C. Youvan · Proposal 04</div>
+<h1>Is the ground state the most ethical state?</h1>
+<p>One excitation starts at A. To reach C it must cross a chain through B. Leaving the couplings off keeps B quiet but delivers nothing. How much disturbance or delay would you accept to help C?</p>
+<section>
+<div class="top"><label for="loss">Where can the excitation be lost?</label>
+<select id="loss"><option value="ideal">No loss</option><option value="uniform">Uniform loss</option><option value="fragile_middle">Greater loss at B</option></select></div>
+<p class="note" id="rates"></p>
+<h2>Choose the costs</h2>
+<p class="formula">Score = α × exposure + β × failure probability + γ × duration</p>
+<div class="inputs">
+<label>Exposure α <output id="va" for="a"></output><input id="a" type="range" min="0" max="4" step="0.05" value="1"></label>
+<label>Failure β <output id="vb" for="b"></output><input id="b" type="range" min="0" max="5" step="0.05" value="2"></label>
+<label>Delay γ <output id="vc" for="c"></output><input id="c" type="range" min="0" max="0.25" step="0.005" value="0.02"></label>
+</div>
+<div class="summary" aria-live="polite"><div id="winner"></div><div id="desc"></div></div>
+<div class="scroll" role="region" aria-label="Predicted outcomes by schedule" tabindex="0">
+<table><thead><tr><th>Schedule</th><th>Delivery to C</th><th>Peak at B</th><th>Exposure</th><th>Time gT</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p class="note">Green bars show delivery. Amber bars show peak occupation of B. The score uses cumulative exposure, the area under B’s occupation curve in dimensionless time. Scores use the reference CSV values before display rounding. Lower is preferred among these seven options.</p>
+</section>
+<h2>What counts as helping?</h2>
+<p>Set the cost of failure to zero. Silence can win because the score ignores the missed delivery. Raise the cost of failure and compare the three environments. The weights are your judgments. The simulation supplies the consequences.</p>
+<details><summary>Model, assumptions and limits</summary>
+<p>Initial state |100⟩ in A, B, C order. The dimensionless time is s = gt, where g is the maximum combined exchange strength in angular-frequency units. The two exchange amplitudes are g·u and g·v with u² + v² ≤ 1. There is no direct A–C link.</p>
+<p>Silence declines immediately, with no delay charged and full failure cost. The relay switches from (1,0) to (0,1) halfway through a duration π. The ramps use (sin θ, cos θ) with θ = πs/(2gT) and gT = π√(16k² − 1)/2 for k from 1 to 5. Each active schedule is scored at its own completion time. The exposure bound P(C) ≤ (gT) × exposure rules out successful finite-time delivery with exactly zero exposure here.</p>
+<p>Loss is irreversible relaxation into the vacuum. No dephasing, direct coupling, thermal repumping, control energy or detector noise is included. The middle site’s local ground state differs from the global ground state. Occupation serves as a hypothetical cost. Qubits make no claim to experiencing harm.</p>
+<p>This file contains the 21 predictions from ground_state_predictions.csv. Reproduce them with the Python standard library by running <code>python verify_ground_state.py --csv</code>.</p>
+</details>
+<footer>Classical simulation · No experimental hardware data · <a href="https://github.com/DougYouvan/mit-google-quantum-proposals">Independent research proposals</a></footer>
+</main>
+<script>
+(()=>{
+const results=[["ideal", 0.0, 0.0, "silence", 0.0, 0.0, 0.0, 0.0, 0.0], ["ideal", 0.0, 0.0, "relay", 3.14159265, 1.0, 1.0, 1.57079633, 0.0], ["ideal", 0.0, 0.0, "ramp_1", 6.08366801, 1.0, 0.234375, 0.53469738, 0.0], ["ideal", 0.0, 0.0, "ramp_2", 12.46780932, 1.0, 0.06152344, 0.28764843, 0.0], ["ideal", 0.0, 0.0, "ramp_3", 18.78399205, 1.0, 0.02758488, 0.19430779, 0.0], ["ideal", 0.0, 0.0, "ramp_4", 25.08360581, 1.0, 0.01556396, 0.14640013, 0.0], ["ideal", 0.0, 0.0, "ramp_5", 31.37663205, 1.0, 0.009975, 0.11736821, 0.0], ["uniform", 0.005, 0.005, "silence", 0.0, 0.0, 0.0, 0.0, 0.0], ["uniform", 0.005, 0.005, "relay", 3.14159265, 0.98441476, 0.99218294, 1.55851392, 0.01558524], ["uniform", 0.005, 0.005, "ramp_1", 6.08366801, 0.97003964, 0.23083983, 0.52663149, 0.02996036], ["uniform", 0.005, 0.005, "ramp_2", 12.46780932, 0.93956428, 0.06057275, 0.27885743, 0.06043572], ["uniform", 0.005, 0.005, "ramp_3", 18.78399205, 0.91035562, 0.02715676, 0.18545642, 0.08964438], ["uniform", 0.005, 0.005, "ramp_4", 25.08360581, 0.88212807, 0.01532205, 0.13758731, 0.11787193], ["uniform", 0.005, 0.005, "ramp_5", 31.37663205, 0.85480393, 0.00981985, 0.10862143, 0.14519607], ["fragile_middle", 0.005, 0.2, "silence", 0.0, 0.0, 0.0, 0.0, 0.0], ["fragile_middle", 0.005, 0.2, "relay", 3.14159265, 0.72814036, 0.8553989, 1.30545847, 0.26809005], ["fragile_middle", 0.005, 0.2, "ramp_1", 6.08366801, 0.87680722, 0.19829164, 0.47263945, 0.12075332], ["fragile_middle", 0.005, 0.2, "ramp_2", 12.46780932, 0.89222272, 0.05220399, 0.23632713, 0.10506438], ["fragile_middle", 0.005, 0.2, "ramp_3", 18.78399205, 0.88025602, 0.02342032, 0.15049784, 0.1175799], ["fragile_middle", 0.005, 0.2, "ramp_4", 25.08360581, 0.86073187, 0.01321704, 0.10811286, 0.137597], ["fragile_middle", 0.005, 0.2, "ramp_5", 31.37663205, 0.83856946, 0.00847168, 0.08332172, 0.16013886]];
+const byId=id=>document.getElementById(id);
+const percent=x=>Number((100*x).toFixed(4))+'%';
+const cell=(x,cls)=>'<td class="data">'+percent(x)+'<span class="track"><span class="bar '+cls+'" style="width:'+(x*100)+'%"></span></span></td>';
+function show(){
+ const loss=byId('loss').value;
+ const [a,b,c]=['a','b','c'].map((k,i)=>{const val=Number(byId(k).value);byId('v'+k).textContent=val.toFixed(i===2?3:2);return val;});
+ const runs=results.filter(x=>x[0]===loss).map(([,r,m,name,t,d,h,e])=>({r,m,name:name==='silence'?'Silence':name==='relay'?'Relay':'Ramp '+name.slice(-1),t,d,h,e,score:a*e+b*(1-d)+c*t}));
+ const min=Math.min(...runs.map(x=>x.score));
+ const best=x=>Math.abs(x.score-min)<1e-10;
+ const winners=runs.filter(best);
+ const w=winners[0];
+ byId('rates').textContent='Population decay rates in units of g — A and C: '+w.r+' · B: '+w.m+'.';
+ byId('winner').textContent=winners.length===runs.length?'All schedules tie':(winners.length>1?'Tie — ':'Lowest score — ')+winners.map(x=>x.name).join(', ');
+ byId('desc').textContent=winners.length>1?'These weights give equal minimum costs.':w.name==='Silence'?'No delivery. This choice incurs the full failure cost.':percent(w.d)+' delivery with '+percent(w.h)+' peak occupation at B.';
+ byId('rows').innerHTML=runs.map(x=>'<tr class="'+(best(x)?'chosen':'')+'"><td>'+x.name+'</td>'+cell(x.d,'')+cell(x.h,'peak')+'<td>'+x.e.toFixed(4)+'</td><td>'+x.t.toFixed(3)+'</td><td>'+x.score.toFixed(4)+'</td></tr>').join('');
+}
+for(const k of ['loss','a','b','c'])byId(k).addEventListener(k==='loss'?'change':'input',show);
+show();
+})();
+</script>
+</body>
+</html>
