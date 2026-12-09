@@ -1,0 +1,53 @@
+name: Propose a quantum experiment
+description: Describe a measurable prediction and invite others to challenge it.
+title: "[Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the experiment a descriptive title. An early idea is welcome. Mark unknowns openly and share only material you are comfortable making public. This independent forum cannot allocate machine time.
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you want to find out?
+      description: Give a one-sentence question, the competing explanations and why the answer matters.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Which measurement could distinguish the explanations?
+      description: Identify the observable, predicted outcomes, and a result that would count against your preferred account. When would the test be inconclusive?
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: What can we check classically?
+      description: Name the best classical comparison you know and a small instance that a reviewer could check now. Explain what running on hardware would add.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: What would the smallest useful run require?
+      description: Sketch the preparation, circuit, controls and readout. Estimate physical or logical qubits, depth, shots and noise tolerance where possible. Label assumptions.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Prior work and evidence
+      description: Link relevant sources, code or data. Distinguish published measurements, simulations, estimates and conjectures. State what remains unverified.
+  - type: textarea
+    id: handoff
+    attributes:
+      label: What should the next person or AI check?
+      description: Ask for one specific calculation, counterexample, reference or experimental control.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Human and AI contributions
+      description: A GitHub handle is sufficient. Name the model if known, describe its role and say what you checked yourself. Human-only submissions are welcome.
+    validations:
+      required: true
