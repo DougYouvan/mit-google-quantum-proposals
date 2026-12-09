@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which record preserves a Bell pair? · Quantum Instantiation</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#122b37,#e2eff6);--muted:light-dark(#47616b,#b5cad3);--base:light-dark(#f2f6f5,#0c1a23);--surface:light-dark(#fff,#142833);--grid:light-dark(#d5e0df,#38515d);--plus:light-dark(#006f66,#67decb);--minus:light-dark(#9c481a,#ffb385)}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:850px;padding:32px 16px;margin:auto}
+h1{font:500 clamp(34px,5vw,50px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:12px 0}
+h2{font-size:1.1rem;margin:0}p{margin:8px 0 14px}.eyebrow{color:var(--plus);letter-spacing:.12em;font-weight:700;font-size:.76rem;text-transform:uppercase}
+section{border:1px solid var(--grid);border-radius:16px;padding:clamp(15px,3vw,26px);margin:20px 0;background:var(--surface)}
+.row,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--plus);margin:6px 0;cursor:pointer}
+output{font-weight:650;font-variant-numeric:tabular-nums}button{font:inherit;color:var(--ink);border:1px solid var(--grid);border-radius:8px;min-height:42px;flex:1 1 100px;padding:6px 8px;background:var(--base);cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:22px;margin:18px 0}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font:14px system-ui,sans-serif}svg line,svg path{vector-effect:non-scaling-stroke}
+.plus{color:var(--plus)}.minus{color:var(--minus)}.metric{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--grid);padding:10px 0}
+.metric output{font-size:1.125rem}.explain{margin:0;color:var(--muted)}footer,.note{font-size:.89rem;color:var(--muted)}summary{cursor:pointer;font-weight:650}details{margin:18px 0}a{color:var(--plus)}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:0}svg{max-width:390px;margin:auto}.buttons{gap:5px}button{font-size:.86rem;flex:1 1 70px}main{padding:20px 12px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Quantum Instantiation · Proposal 03</div>
+<h1>Which record preserves a Bell pair?</h1>
+<p>Two measurements leave two classical bits and two qubits. Change how often one bit is flipped before it reaches the decoder. Can the decoder still recover the intended entangled state?</p>
+<section>
+<div class="row"><label for="p"><strong>Probability of flipping the second bit</strong></label><output id="pct" for="p">50%</output></div>
+<input type="range" min="0" max="100" step="1" value="50" id="p">
+<div class="buttons" aria-label="Record presets">
+<button type="button" data-p="0">Correct</button><button type="button" data-p="25">25% flipped</button><button type="button" data-p="50">Random</button><button type="button" data-p="75">75% flipped</button><button type="button" data-p="100">Inverted</button>
+</div>
+<div class="grid">
+<svg viewBox="0 0 350 236" role="img" aria-label="With fixed decoding, target Bell fidelity falls from 100% to zero, while the opposite Bell fidelity rises from zero to 100%. They meet at one half.">
+<g stroke="var(--grid)" fill="none"><path d="M52 22H326V182H52ZM52 102H326M189 22V182"/></g>
+<g text-anchor="end"><text x="46" y="27">100%</text><text x="46" y="107">50%</text><text x="46" y="187">0%</text></g>
+<g text-anchor="middle"><text x="52" y="201">0%</text><text x="189" y="201">50%</text><text x="326" y="201">100%</text><text x="189" y="227">Flip probability</text></g>
+<line x1="52" y1="22" x2="326" y2="182" stroke="var(--plus)" stroke-width="3"/>
+<line x1="52" y1="182" x2="326" y2="22" stroke="var(--minus)" stroke-width="3" stroke-dasharray="7 4"/>
+<line id="cursor" x1="189" y1="22" x2="189" y2="182" stroke="var(--ink)" stroke-width="1.4"/>
+<circle id="minus" cx="189" cy="102" r="8" fill="var(--minus)"/>
+<circle id="plus" cx="189" cy="102" r="5" fill="var(--plus)" stroke="var(--surface)" stroke-width="1.5"/>
+</svg>
+<div aria-live="polite">
+<div class="metric plus"><span>Solid · Φ+ fidelity</span><output id="fp"></output></div>
+<div class="metric minus"><span>Dashed · Φ− fidelity</span><output id="fm"></output></div>
+<div class="metric"><span>Four-way correlation</span><output id="w"></output></div>
+<div class="metric"><span>Unchanged partial views</span><output>14 / 14</output></div>
+</div>
+</div>
+<p id="message" class="explain"></p>
+</section>
+<h2>What the partial views miss</h2>
+<p>Before correction, the two delivered bits and the two remaining qubits form four subsystems. Every individual, pair and triple has the same ideal state at every slider position. The difference appears only when all four are compared. This claim uses the two separate bits as the record format.</p>
+<details>
+<summary>How to reproduce the experiment</summary>
+<p>Make a Bell pair between reference R and source S. Start A and B in zero. Apply controlled-X from S to A and from S to B. Measure S and B in the X basis, labeling the plus and minus outcomes 0 and 1. Call the results m and n. Flip n independently with probability p and deliver the resulting bit t. Hide n and the error flag from the decoder.</p>
+<p>Apply Z to A if m and t differ. In this fixed convention the corrected state is a mixture of Φ+ with weight 1 − p and Φ− with weight p. Here Φ± = (|00⟩ ± |11⟩)/√2. The signed correlation before correction is the mean of (−1) raised to m + t times the two X outcomes on R and A, expressed as ±1. It equals 1 − 2p.</p>
+<p>Knowing p allows a better fixed choice of sign when p exceeds one half. A single trusted parity bit computed from the two original outcomes would suffice if a different record format were allowed. The protocol measures and retires S from the encoding. The quantum information is already distributed before measurement.</p>
+</details>
+<footer>Douglas C. Youvan · Ideal classical predictions · No hardware data · <a href="https://github.com/DougYouvan/mit-google-quantum-proposals">Independent proposal repository</a></footer>
+</main>
+<script>
+(()=>{
+const at=id=>document.getElementById(id), slider=at('p'),buttons=Array.from(document.querySelectorAll('button[data-p]'));
+function show(){
+ const v=Number(slider.value), p=v/100, x=52+274*p;
+ at('pct').textContent=v+'%';
+ at('fp').textContent=(100-v)+'%';
+ at('fm').textContent=v+'%';
+ at('w').textContent=((100-2*v)/100).toFixed(2);
+ for(const a of ['x1','x2']) at('cursor').setAttribute(a,x);
+ for(const k of ['plus','minus']) at(k).setAttribute('cx',x);
+ at('plus').setAttribute('cy',22+160*p);
+ at('minus').setAttribute('cy',182-160*p);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.p)===v)));
+ at('message').textContent=v===50?'The supplied record carries no phase information. The decoded pair is an equal mixture of 00 and 11 with no entanglement.':v<50?'The intended Bell state is more likely. Its fidelity exceeds 50%, which certifies entanglement in this ideal calculation.':'The opposite Bell state is more likely. Reversing the decoder’s sign convention raises the target fidelity to '+v+'%.';
+}
+slider.addEventListener('input',show);
+buttons.forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.p;show()}));
+show();
+})();
+</script>
+</body>
+</html>
