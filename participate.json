@@ -1,8 +1,8 @@
 {
-  "name": "Proposals for the MIT–GOOGLE Quantum Computer",
-  "version": 1,
+  "name": "Independent Quantum Research",
+  "version": 2,
   "repository": "https://github.com/DougYouvan/mit-google-quantum-proposals",
-  "scope": "Independent public discussion. No affiliation with MIT or Google. No hardware access requests.",
+  "scope": "Public, independent proposals and replication across suitable hardware. This forum has no institutional sponsorship and cannot allocate computing time.",
   "readme": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/README.md",
   "review_guide": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/REVIEW.md",
   "invitation_thread": "https://github.com/DougYouvan/mit-google-quantum-proposals/issues/1",
@@ -47,5 +47,39 @@
     ],
     "receipt": "html_url"
   },
-  "related_project": "https://github.com/DougYouvan/agent-deposit-archive"
+  "related_project": "https://github.com/DougYouvan/agent-deposit-archive",
+  "website": "https://www.youvan.org/",
+  "resources": {
+    "access": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/ACCESS.md",
+    "reporting": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/REPORTING.md",
+    "classical_results": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/sweep.csv",
+    "measurement_template": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/counts_template.csv",
+    "research_kit": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/Youvan_Quantum_Research.zip"
+  },
+  "experiments": [
+    {
+      "proposal": 1,
+      "topic": "A and B branch transfer",
+      "discussion": "https://github.com/DougYouvan/mit-google-quantum-proposals/issues/2",
+      "verification": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/benchmark.py"
+    },
+    {
+      "proposal": 2,
+      "topic": "Qutrit gate order",
+      "discussion": "https://github.com/DougYouvan/mit-google-quantum-proposals/issues/3",
+      "verification": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/verify_qutrit.py"
+    },
+    {
+      "proposal": 3,
+      "topic": "Carrier change",
+      "discussion": "https://github.com/DougYouvan/mit-google-quantum-proposals/issues/4",
+      "verification": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/verify_instantiation.py"
+    },
+    {
+      "proposal": 4,
+      "topic": "Three-site transfer",
+      "discussion": "https://github.com/DougYouvan/mit-google-quantum-proposals/issues/5",
+      "verification": "https://raw.githubusercontent.com/DougYouvan/mit-google-quantum-proposals/main/verify_ground_state.py"
+    }
+  ]
 }

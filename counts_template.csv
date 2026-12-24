@@ -1,0 +1,11 @@
+file,shots,n000,n001,n010,n011,n100,n101,n110,n111
+m1_direct.qasm,,,,,,,,,
+m1_reversed.qasm,,,,,,,,,
+m05_direct.qasm,,,,,,,,,
+m05_reversed.qasm,,,,,,,,,
+zero_direct.qasm,,,,,,,,,
+zero_reversed.qasm,,,,,,,,,
+p05_direct.qasm,,,,,,,,,
+p05_reversed.qasm,,,,,,,,,
+p1_direct.qasm,,,,,,,,,
+p1_reversed.qasm,,,,,,,,,
