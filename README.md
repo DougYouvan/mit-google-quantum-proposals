@@ -15,11 +15,17 @@ This independent project began with the Google computer planned for MIT. The exp
 | [03 · What survives a change of carrier?](https://github.com/DougYouvan/mit-google-quantum-proposals/issues/4) | [Bell correlations](verify_instantiation.py) · [Interactive model](instantiation_demo.html) |
 | [04 · Is the ground state the most ethical state?](https://github.com/DougYouvan/mit-google-quantum-proposals/issues/5) | [Transfer simulations](verify_ground_state.py) · [Interactive model](ground_state_demo.html) |
 
+### Bézier-Miró Doodles · December 26, 2026
+
+[Explore the software and data](miro-doodles/) · [Download the ZIP](https://github.com/DougYouvan/mit-google-quantum-proposals/raw/refs/heads/main/miro-doodles/Miro_Doodles.zip)
+
+In 384 trials on IBM Kingston, qubits 105 and 104 disagreed fifteen times. Exchange readings 25 and 155 and a yellow leaf comes into view, even though every count of consecutive triples stays the same. This companion to [Proposal 03](https://github.com/DougYouvan/mit-google-quantum-proposals/issues/4) uses archived measurements and works offline.
+
 ### First benchmark · December 24, 2026
 
 In an illustrative closed reaction center model, both entry couplings are equal. At λ = +1 the A and B endpoint populations are 40.92% and 22.75% at time 2. At time 3 the same model gives 13.51% and 36.01%. A different observation time reverses which branch appears favored. These reversible populations do not establish the final chemical yield.
 
-All four experiments have local classical checks. There are **no hardware measurements** in this release. For Proposal 01 we verified twenty ideal circuits at two times, including mirrored wire assignments. The [reporting protocol](REPORTING.md) explains how to compare them with actual measurements.
+All four experiments have local classical checks. The original four benchmarks use ideal predictions. For Proposal 01 we verified twenty ideal circuits at two times, including mirrored wire assignments. The [reporting protocol](REPORTING.md) explains how to compare them with actual measurements.
 
 To run all four models interactively, [download this repository](https://github.com/DougYouvan/mit-google-quantum-proposals/archive/refs/heads/main.zip), extract it and open `Youvan-Quantum-Research.html` in a browser. The same file can serve as the Youvan.org homepage. All four interactive models work offline. External discussion and source links require a connection. The scripts in this repository make no hardware submissions.
 
