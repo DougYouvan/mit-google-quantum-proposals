@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+rendered/
+seeded/*.png
+seeded/*.mp4
+seeded/*.gif

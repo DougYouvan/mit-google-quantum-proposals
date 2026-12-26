@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourteen Turns · One record, many histories</title>
+<style>
+*{box-sizing:border-box}
+:root{--ground:#fcf6e8;--ink:#100f12;--blue:#0e35c8;--verm:#b92c16;--rule:#d9d2c2;}
+body{margin:0; background:var(--ground);color:var(--ink);font:16px/1.5 system-ui, sans-serif}
+main{max-width:1390px;margin:auto;padding:24px 4vw 56px} header,.row,.options,.split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.split{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+h1,h2{font:normal clamp(38px,4.5vw,70px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}h1{font-style:italic}
+h2{font-size:30px;letter-spacing:-.025em;margin:6px 0 12px}
+header p{margin:5px 0 0}.tiny{font-size:11px;letter-spacing:.13em;font-weight:750;text-transform:uppercase}
+aside{padding-left:26px;border-left:1px solid var(--rule);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,30%);gap:2.3vw}
+button,summary{cursor:pointer} button{border:1px solid #c6c0b4;padding:9px 13px;background:transparent;border-radius:5px;color:var(--ink);font:600 14px/1.25 system-ui}
+button:hover{border-color:var(--blue);color:var(--blue)}button[aria-pressed=true],.strong{background:var(--ink);color:var(--ground);border-color:var(--ink)}button.strong:hover{background:var(--blue);border-color:var(--blue);color:white}button, input{touch-action:manipulation}
+#art{display:flex;justify-content:center;margin:0 auto;width:100%;aspect-ratio:1180/874;max-height:62vh}
+#art svg{max-width:100%;width:100%;height:100%;overflow:visible}
+input[type=range]{width:100%;min-height:28px;accent-color:var(--blue);cursor:pointer;margin:3px 0}
+#status{display:block; font-weight:700;color:var(--blue)}.options{gap:6px;margin-bottom:10px}
+.muted{color:#5f5a52} .cap{font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+#play{min-width:102px}#shot{width:100%;flex:1;min-width:110px}
+hr{border:none;border-top:1px solid var(--rule);margin:18px 0}
+p{margin:8px 0 14px}.measure{display:flex;align-items:baseline;gap:10px;margin:8px 0}.measure b{font:38px Georgia,serif}
+input[type=checkbox]{width:17px;height:17px;vertical-align:-4px;accent-color:var(--blue)} label{cursor:pointer}
+#readings{font:14px ui-monospace,Consolas,monospace}
+#bits{overflow-wrap:anywhere;max-height:60px;overflow:auto}
+details{border-top:1px solid var(--rule);margin-top:18px;padding:16px 0}details+details{margin-top:0}
+details p{max-width:82ch}summary{font:22px Georgia,serif}summary+*{margin-top:18px}
+#tabl{overflow-x:auto}table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}td:first-child,th:first-child{text-align:left}
+@media(max-width:850px){aside{padding:20px 0 0;border:0;border-top:1px solid var(--rule)}.layout{grid-template-columns:1fr}main{padding-top:18px}#art{height:auto}.cap{font-size:13px}#readings{font-size:12px}header{margin-bottom:14px}.split{gap:6px}button{padding:9px 11px}}
+</style>
+<main>
+<header><div><h1>Fourteen Turns</h1><p>How many histories can one set of counts support?</p></div>
+<div><div class="tiny">IBM Kingston &nbsp; / &nbsp; 153 &nbsp; / &nbsp; Bell pair</div><div class="mono cap">185 × 00 &nbsp; 185 × 11 &nbsp; 7 × 10 &nbsp; 7 × 01</div></div></header>
+<div class="layout">
+<section>
+<div class="split"><div class="row"><button id="pigment" aria-pressed="true">Color</button><button id="plain" aria-pressed="false">Ink</button><button id="grid" aria-pressed="false">Grid walk</button></div><span class="tiny" id="status" aria-live="polite">Recorded order</span></div>
+<div id="art" role="img" aria-label="A print formed from the currently selected sequence of 384 measured pairs"></div>
+<div class="row"><button class="strong" id="play">Play</button><input id="shot" aria-label="Shot number" type="range" min="0" max="384" value="384"><label><input type="checkbox" id="audio"> Stereo clicks</label></div>
+<div class="split cap"><span id="readings"></span><span id="progress"></span></div>
+<p id="listen" class="cap muted">Q105 on the left, Q104 on the right. A 1 clicks. A 0 is silent. Each shot lasts 80 ms in playback.</p>
+</section>
+<aside>
+<div class="tiny">01 &nbsp; / &nbsp; Change two shots</div><h2>Keep every count.</h2>
+<div class="options"><button id="orig">Recorded</button><button id="swap44">13 ↔ 44</button><button id="swap115">13 ↔ 115</button><button id="rev">Reverse all</button></div>
+<p id="desc"></p>
+<div class="measure"><b id="area"></b><span>signed grid squares<br><span class="cap muted">at the end of the walk</span></span></div>
+<hr>
+<div class="tiny">02 &nbsp; / &nbsp; Change the history</div><h2>Keep the area, too.</h2>
+<button id="same">Next drawing with area +12</button>
+<p id="cohort"></p>
+<label for="range" class="tiny">All 3,432 assignments</label>
+<input type="range" id="range" min="1" max="3432" value="1">
+<div class="split cap"><span id="index"></span><span id="change"></span></div>
+<p class="muted cap">The slider keeps the 370 agreements intact. It assigns seven north steps and seven south steps to the same 14 disagreements, ordered by final signed area. The red labels mark alternatives.</p>
+<hr>
+<div class="row"><button id="save">Save view as SVG</button><button id="csv">Save shot table</button></div>
+</aside>
+</div>
+<details open><summary>How the qubits draw</summary>
+<p>Read each pair as Q105 followed by Q104. Start at the origin. Take one step east for <b>00</b>, west for <b>11</b>, north for <b>10</b> and south for <b>01</b>. Each disagreement leaves a solid or ringed point. The points bend around a single turn of a dial according to shot number. The grid view strips away that projection.</p>
+<p>Between disagreements, a run with more east steps turns <b style="color:#0e35c8">blue</b>, more west turns <b style="color:#b92c16">red</b>, and a tie turns <b style="color:#956000">gold</b>. Run length, horizontal range and switches between east and west shape the leaf, filament and star. Consecutive disagreements 92 and 93 leave no leaf between them. The final leaf joins the 14 agreements after shot 370 to the first 12, since the path closes. Hover over a finished form for its numbers.</p>
+<p>We chose the colors, curves, scales and playback speed. Every placement and variation follows the record and those fixed rules. The ink view removes the pigments while retaining the outlines. A moving dot and a temporary line show the unfinished interval. Viewing an alternative can expand the frame to fit it. The click track is a sonification of the bits. IBM supplied no microphone recording or individual shot timestamps.</p>
+</details>
+<details><summary>What the drawing can establish</summary>
+<p>On the underlying grid, compute signed area by adding the current horizontal position on each north step and subtracting it on each south step. Opposite turns can cancel. The projected leaves have a different area. The recorded path closes and gives +12. It was chosen for exact closure after inspecting the archive.</p>
+<p>For shots 13, 44 and 115 the horizontal coordinates are −2, −8 and −14. Exchanging a north at 13 with the south at 44 changes area by 2 × (−8 + 2) = −12. With shot 115 the change is −24. A complete reversal reads the increments in reverse order, keeping each individual direction. It gives −12 as well.</p>
+<p>Of 3,432 assignments, 89 give +12, 124 give zero, and 2,314 have absolute area at least 12. This is a conditional enumeration. Equal weighting assumes exchangeable disagreement directions. Neither the enumeration nor this selected illustration establishes a physical arrow of time, a particular source of noise, or an open future. Replaying a finished record can look like the picture is being made for the first time.</p>
+</details>
+<details><summary>Trace the 14 turns to the measurements</summary>
+<p>The table follows the selected sequence. Each row describes a vertical step and the subsequent agreements. The interval crossing the end of the record wraps around to the first disagreement. The shot table download retains the measured pair alongside the displayed pair.</p>
+<div id="tabl"></div>
+<p id="bits" class="mono cap"></p>
+<p class="muted cap">Source · IBM Kingston, circuit index 153, block 4. Bell preparation on Q105 and Q104, both read in X, zero added delay. Q106 was read in Y at an initial phase of 90° and returned zero 384 times. It contributes no visual variation. Each shot starts a new preparation. The indices follow the returned record within this circuit. A disagreement is defined relative to ideal Bell parity. The record alone cannot attribute it to a particular mechanism.</p>
+</details>
+</main>
+<script>
+'use strict';
+const raw="110000111100111111110000101111110000110000111111001111001100110000111111001111111100000100111111000011100000111011000011111111111111111111000011110000000011110000000011000000111111111001000011001111000000001111110011001111001111010000111111110000001111111100111111001111110000000000001100110000111100000000111100110000110011111111111100110000110100000011110011110000111000000000110011000011001111111100001100001100000011111100110000001111111100000011001100000000110011000000001100001100111100000011110000001100000000110000001100111101000011110000111100100000001100000000001100111100001111111100110011000000110000111100110011001111001111000011111100110000001111111110000011111100110000110011111111110011001111011111001100110000111100110000010000000011111111000000001111".match(/../g);
+
+const ink='#100f12',pap='#fcf6e8',blue='#0e35c8',red='#ee3021',gold='#ffbd00';
+const vec={'00':[1,0],'11':[-1,0],'10':[0,1],'01':[0,-1]}, N=raw.length;
+function take(i=0,j=13) {
+ let w=raw.slice()
+ if(i==-1)w.reverse()
+ else if(i>0)[w[i-1],w[j-1]]=[w[j-1],w[i-1]]
+ return w
+}
+function measure(w){
+ let x=0,y=0,area=0,walk=[[0,0]],runs=[],turns=[],bins={'00':0,'11':0,'10':0,'01':0};
+ for(let i=0;i<w.length;i++){
+  const s=w[i], [a,b]=vec[s]
+  bins[s]++;area+=x*b;
+  if(b){
+   turns.push({i:i+1,x,y,b,area,code:s})
+  }
+  x+=a;y+=b;walk.push([x,y])
+ }
+ turns.forEach((l,j)=>{
+  const r=turns[(j+1)%turns.length]
+  const matched= r.i>l.i?w.slice(l.i,r.i-1):w.slice(l.i).concat(w.slice(0,r.i-1))
+  const n=matched.length,z=matched.filter(s=>s=='00').length,o=n-z;
+  const changes=matched.reduce((a,m,k)=>a+(k>0&&m!==matched[k-1]?1:0),0)
+  const extreme=matched.reduce(({max,min,x},q)=>{x+=vec[q][0];return {max:Math.max(x,max),min:Math.min(x,min),x}}, {max:0,min:0,x:0})
+  runs.push({l,r,z,o,n,changes,span:extreme.max-extreme.min})
+ })
+ return {w,walk,turns,runs,bins,area,x,y}
+}
+const fmt=n=>+n.toFixed(3),p=(x,y)=>fmt(x)+','+fmt(y), pt=v=>p(...v);
+const path=(s,f='none',sw=2,sc=ink)=>'<path d="'+s+'" fill="'+f+'" stroke="'+sc+'" stroke-width="'+fmt(sw)+'"/>'
+const dot=(x,y,r,f=ink,sw=0)=>'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(r)+'" fill="'+f+'" stroke="'+ink+'" stroke-width="'+fmt(sw)+'"/>'
+const at=(x,y,a,s)=>'<g transform="translate('+pt([x,y])+') rotate('+fmt(a)+')">'+s+'</g>'
+const frame=(x,y,w,h,s)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+[x,y,w,h].join(' ')+'" width="'+w+'" height="'+h+'" stroke-linecap="round" stroke-linejoin="round"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+pap+'"/>'+s+'</svg>'
+function proj(t) {
+ const a=t.i*2*Math.PI/N
+ return [t.x*26-184*Math.sin(a), -(t.y+t.b*.5)*110+140*Math.cos(a)]
+}
+function draw(g,k=N,live=false,paint=true) {
+ let skin='',lines='',dots='',eyes='',points=[],bounds=[],trail='';
+ for(let m of g.runs){
+  const {l,r,n,z,o,changes,span}=m;
+  const [x,y]=proj(l),[xx,yy]=proj(r);
+  const a=Math.atan2(yy-y,xx-x),deg=a*180/Math.PI,D=Math.hypot(yy-y,xx-x), e=Math.sqrt(n);
+  points.push([x,y]); bounds.push([x,y,24]);
+  const end=r.i<l.i?N:r.i, done=k>=end;
+  const L=2.3*n+2*span,H=2.35*e+1.5*changes,T=H*(z-o)/(n||1)
+  const f=z>o?blue:z<o?red:gold;
+  const b=10*l.b*(span+1),d=4*r.b*e;
+  const title='After #'+l.i+' until #'+r.i+' · '+z+' east, '+o+' west · '+changes+' switches';
+  if(n){
+   const ux=(xx+x)/2-Math.sin(a)*H*l.b,uy=(yy+y)/2+Math.cos(a)*H*l.b
+   const leaf='M'+p(-L,0)+'C'+p(-L,-H*.87)+' '+p(L*.35,-1.6*H+T)+' '+p(L,0)+'C'+p(.6*L,H*.64)+' '+p(-L*.9,2*H+T)+' '+p(-L,0)+'Z';
+   bounds.push([ux,uy,L+4,H*1.52+4,a]);
+   if(done) skin+='<g><title>'+title+'</title>'+at(ux,uy,deg, path(leaf,paint?f:'none',2.4))+'</g>'
+  }
+  const line='M0 0 C'+p(D*.45,b)+' '+p(D*.8,-d)+' '+p(D,0);
+  const tail=' C'+p(.79*D,-d)+' '+p(.35*D,b+e*l.b*4)+' 0,0Z'
+  if(done) lines+='<g><title>'+title+'</title>'+at(x,y,deg,path(line+tail,ink,1.35))+'</g>'
+  const u=3+(done?e*1.7:0);
+  if(k>=l.i) dots+='<g><title>Shot '+l.i+' · '+l.code+' · x = '+l.x+' · signed contribution '+l.b*l.x+'</title>'+dot(x,y,u,l.b<0?pap:ink,2.6)+(l.b<0?dot(x,y,u*.45):'')+'</g>'
+  if(n){
+   let h=span*7+13, S=''
+   const rays=Math.round(Math.sqrt(changes))+1;
+   for(let j=0;j<rays;j++){
+    const t=j*Math.PI/rays,dx=Math.cos(t),dy=Math.sin(t);
+    const len=j?0.6*h:h
+    S+=path('M'+p(-len*dx,-len*dy)+'L'+p(len*dx,len*dy),'none',1.7)
+   }
+   
+   const gx=(x+xx)/2+Math.sin(a)*(H+42)*l.b,gy=(y+yy)/2-Math.cos(a)*(H+42)*l.b;
+   bounds.push([gx,gy,h+3]);
+   if(done)eyes+='<g><title>'+title+' · horizontal range '+span+'</title>'+at(gx,gy,deg+changes,S)+'</g>'
+  }
+ }
+
+ let lo=-750,hi=430,top=-467,bottom=407;
+ for(let [x,y,u,v,a] of bounds){
+  let w=v?Math.abs(Math.cos(a))*u+Math.abs(Math.sin(a))*v:u;
+  let h=v?Math.abs(Math.sin(a))*u+Math.abs(Math.cos(a))*v:u;
+  lo=Math.min(lo,x-w-28);hi=Math.max(hi,x+w+28);top=Math.min(top,y-h-28);bottom=Math.max(bottom,y+h+28)
+ }
+ let zoom=Math.max((hi-lo)/1180,(bottom-top)/874)
+ if(live&&k>0&&k<N) {
+  const pos=i=>proj({x:g.walk[i][0],y:g.walk[i][1],i,b:0})
+  let start=0;
+  for(const t of g.turns)if(t.i<=k)start=t.i;
+  let d='M'+pt(pos(start));
+  for(let i=start+1;i<=k;i++)d+='L'+pt(pos(i));
+  trail=path(d,'none',2.25,ink)+dot(...pos(k),6.5,paint?gold:pap,2);
+ }
+ return frame(fmt((lo+hi-1180*zoom)/2),fmt((top+bottom-874*zoom)/2),fmt(1180*zoom),fmt(874*zoom),skin+lines+eyes+dots+trail)
+}
+const base=measure(raw);
+function allOptions(){
+ let a=[]
+ for(let mask=0;mask<1<<base.turns.length;mask++){
+  let u=0,v=0,diff=0;
+  base.turns.forEach((t,i)=>{
+   const dy=(mask>>i&1)?1:-1;
+   if(dy>0)u++
+   v+=dy*t.x
+   if(dy!==t.b)diff++
+  })
+  if(u===7)a.push({mask,area:v,diff})
+ }
+ return a.sort((a,b)=>a.area-b.area||a.diff-b.diff||a.mask-b.mask)
+}
+function make(mask){
+ let w=raw.slice()
+ base.turns.forEach((t,i)=>{w[t.i-1]=(mask>>i&1)?'10':'01'})
+ return w
+}
+function identify(words){return base.turns.reduce((m,t,i)=>m+((words[t.i-1]==='10'?1:0)<<i),0)}
+function signed(n){return n>0?'+'+n:n<0?'−'+(-n):'0'}
+
+// Controls and the alternate square-lattice projection.
+const el=id=>document.getElementById(id), text=(id,t)=>el(id).textContent=t
+const options=allOptions(), twelve=options.filter(t=>t.area===12)
+const variants=[0,44,115].map(s=>identify(take(s)))
+let G=base,K=N,view='pigment',which=0,nowMask=variants[0],running=false,epoch=0,pending=0,source=null,ctx=null,t0=0,first=0
+function lattice(g,k){
+ const X=g.walk.map(p=>p[0]),Y=g.walk.map(p=>p[1]);
+ const cx=(Math.min(...X)+Math.max(...X))/2,cy=(Math.min(...Y)+Math.max(...Y))/2;
+ const u=x=>590+34*(x-cx),v=y=>437-34*(y-cy)
+ let s='',trace='M'+p(u(0),v(0))
+ for(let i=Math.min(...X)-1;i<=Math.max(...X)+1;i++)s+=path('M'+p(u(i),v(Math.min(...Y)-1))+'V'+v(Math.max(...Y)+1),'none',1.1,'#d7d1c3')
+ for(let j=Math.min(...Y)-1;j<=Math.max(...Y)+1;j++)s+=path('M'+p(u(Math.min(...X)-1),v(j))+'H'+u(Math.max(...X)+1),'none',1.1,'#d7d1c3')
+ for(let h=1;h<=k;h++)trace+='L'+p(u(X[h]),v(Y[h]))
+ s+=path(trace,'none',3.7,ink)
+ for(let t of g.turns)if(t.i<=k){
+   let x=u(t.x),y=v(t.y+.5*t.b)
+   s+=path('M'+p(x-5,y+4*t.b)+'L'+p(x,y-4*t.b)+' '+p(x+5,y+4*t.b),'none',2.3,t.b>0?blue:red)
+ }
+ s+=dot(u(0),v(0),11,pap,2.7)+dot(u(X[k]),v(Y[k]),6,gold,2)
+ return frame(0,0,1180,874,s)
+}
+function render(){
+ const tr=G.turns.filter(t=>t.i<=K)
+ el('art').innerHTML=view==='grid'?lattice(G,K):draw(G,K,true,view==='pigment')
+ el('shot').value=K
+ text('readings','Shot '+K+' / 384   ·   Pair '+(K?G.w[K-1]:'––')+'   ·   ('+G.walk[K].join(', ')+')')
+ text('progress',tr.length+' turns   ·   Σ x Δy = '+signed(tr.at(-1)?.area||0))
+ text('play',running?'Pause':K===N?'Replay':K===0?'Play':'Resume')
+ for(let id of ['grid','plain','pigment'])el(id).setAttribute('aria-pressed',String(view===id))
+}
+function marks(){
+ el('tabl').innerHTML='<table><thead><tr>'+['Shot','Pair','x','Δy','x Δy','00 after','11 after','Switches','Range'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+G.runs.map(r=>'<tr>'+[r.l.i,r.l.code,r.l.x,r.l.b,r.l.x*r.l.b,r.z,r.o,r.changes,r.span].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ text('bits','Displayed sequence   /   '+G.w.join(' '))
+}
+function stop(){
+ running=false;epoch++;cancelAnimationFrame(pending)
+ if(source){try{source.stop()}catch{} source.disconnect();source=null}
+}
+function choose(mask,reverse=false){
+ stop();K=N;nowMask=reverse?null:mask
+ const idx=reverse?-1:options.findIndex(v=>v.mask===mask);
+ which=reverse?3:variants.indexOf(mask)
+ const actual=which===0
+ G=measure(reverse?take(-1):make(mask))
+ text('status',actual?'Recorded order':reverse?'Constructed · reverse':'Constructed · reordered')
+ el('status').style.color=actual?blue:'#ab2916'
+ const diff=G.w.reduce((a,w,i)=>a+(w!==raw[i]),0)
+ text('desc',which===0?'One archived Bell circuit. Watch the blue form appear when shot 267 ends a run of 81 agreements.':
+ which===1?'Swapping the directions at 13 and 44 cancels the signed area. The drawing still has loops.':
+ which===2?'Swap 13 and 115 instead. The area changes sign while the blue form stays in place.':
+ reverse?'Read the original pairs from last to first. This moves the disagreements, so it falls outside the slider set. Move the slider to return.':
+ 'An alternative order. The recorded agreement sequence and all 14 disagreement positions are fixed.')
+ for(const [j,id] of ['orig','swap44','swap115','rev'].entries())el(id).setAttribute('aria-pressed',String(which===j))
+ text('area',signed(G.area))
+ const q=twelve.findIndex(a=>a.mask===nowMask)
+ text('cohort',(q<0?'89 assignments give +12.':'Viewing '+(q+1)+' of 89 assignments with area +12.')+' Only one was recorded.')
+ text('index',reverse?'Outside the set':(idx+1).toLocaleString('en-US')+' / 3,432')
+ text('change',diff+' positions changed')
+ el('range').value=reverse?1:idx+1
+ marks();render()
+}
+function asCSV(){
+ let x='position,measured_q105,measured_q104,measured_q106,displayed_q105,displayed_q104,sequence,x_after,y_after,area_increment\r\n'
+ for(let i=0;i<N;i++)x+=[i+1,...raw[i],0,...G.w[i],which===0?'measured':which===3?'reversed':'reassigned',...G.walk[i+1],G.walk[i][0]*vec[G.w[i]][1]].join(',')+'\r\n'
+ return x
+}
+function saveFile(s,m,ext){
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([s],{type:m}))
+ a.href=url;a.download='Fourteen_Turns_'+(which===0?'Recorded':which===3?'Reversed':'Alternative_'+nowMask)+(ext==='svg'?'_'+view+'_'+K:'')+'.'+ext
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+const tick=.080
+function waveBuffer(context,g){
+ const b=context.createBuffer(2,N*3840,48000)
+ for(let j=0;j<2;j++){
+  const d=b.getChannelData(j)
+  for(let i=0;i<N;i++)if(g.w[i][j]==='1'){
+   const a=i*3840
+   d.fill(4900/32768,a,a+13);d.fill(-4900/32768,a+13,a+26)
+  }
+ }
+ return b
+}
+async function play(){
+ if(running){stop();render();return}
+ if(K>=N)K=0
+ first=K;const current=++epoch;running=true;render()
+ let clock=()=>performance.now()/1000
+ if(el('audio').checked){
+  try{
+   if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)()
+   await ctx.resume()
+   if(epoch!==current)return
+   source=ctx.createBufferSource();source.buffer=waveBuffer(ctx,G);source.connect(ctx.destination)
+   clock=()=>ctx.currentTime;t0=clock()+.05;source.start(t0,first*tick)
+  }catch{
+   el('audio').checked=false;source=null;clock=()=>performance.now()/1000
+   text('listen','This browser could not start audio. The picture will play silently.')
+  }
+ }
+ if(!source)t0=clock()
+ function frameTick(){
+  if(!running||current!==epoch)return
+  let time=clock()-t0
+  if(time>=(N-first)*tick){K=N;stop();render();return}
+  const next=first+Math.max(0,1+Math.floor(time/tick))
+  if(next!==K){K=next;render()}
+  pending=requestAnimationFrame(frameTick)
+ }
+ frameTick()
+}
+el('play').onclick=play
+el('audio').onchange=()=>{if(running){stop();if(K<N)play();else render()}}
+el('shot').oninput=e=>{stop();K=Number(e.target.value);render()}
+el('orig').onclick=()=>choose(variants[0])
+el('swap44').onclick=()=>choose(variants[1])
+el('swap115').onclick=()=>choose(variants[2])
+el('rev').onclick=()=>choose(0,true)
+el('range').oninput=e=>choose(options[Number(e.target.value)-1].mask)
+el('same').onclick=()=>choose(twelve[(twelve.findIndex(x=>x.mask===nowMask)+1)%twelve.length].mask)
+for(let id of ['pigment','plain','grid'])el(id).onclick=()=>{view=id;render()}
+el('save').onclick=()=>saveFile(el('art').innerHTML,'image/svg+xml','svg')
+el('csv').onclick=()=>saveFile(asCSV(),'text/csv','csv')
+choose(variants[0])
+
+</script></html>
